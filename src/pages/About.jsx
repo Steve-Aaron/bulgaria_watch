@@ -1,8 +1,11 @@
 import { motion } from "framer-motion";
+import { useLanguage } from "../context/LanguageContext";
 import aboutImg from "../assets/about.png";
 import "./About.css";
 
 const About = () => {
+  const { t } = useLanguage();
+
   return (
     <div className="about page-container">
       <div className="container">
@@ -12,10 +15,10 @@ const About = () => {
           animate={{ opacity: 1, y: 0 }}
         >
           <h1>
-            About Bulgaria <span className="text-highlight">Watch</span>
+            {t('about.header.title')} <span className="text-highlight">{t('about.header.title_highlight')}</span>
           </h1>
           <p className="subtitle">
-            We exist to drag systemic corruption into the light.
+            {t('about.header.subtitle')}
           </p>
         </motion.div>
 
@@ -26,93 +29,72 @@ const About = () => {
             </div>
           </div>
           <div className="about-text-lead">
-            <h2>Our Mission</h2>
+            <h2>{t('about.mission.title')}</h2>
             <p>
-              Bulgaria Watch was founded on the principle that daylight is the
-              best disinfectant. In a landscape often clouded by oligarchic
-              interests, suppressed journalism, and political impunity, we serve
-              as an independent watchdog committed to transparency and
-              accountability.
+              {t('about.mission.p1')}
             </p>
             <p>
-              By combining vast datasets, leaked documents, and rigorous
-              on-the-ground reporting, we bypass traditional media gatekeepers.
+              {t('about.mission.p2')}
             </p>
           </div>
         </div>
 
         <div className="about-grid-sections mt-4">
           <div className="card text-card">
-            <h2>Our History</h2>
+            <h2>{t('about.history.title')}</h2>
             <p>
-              Formed in late 2023 by a coalition of investigative reporters,
-              data scientists, and legal experts, Bulgaria Watch was born out of
-              frustration. Traditional media outlets were increasingly subjected
-              to SLAPP lawsuits and political pressure, resulting in a chilling
-              effect on deep-dive corporate and government accountability
-              reporting.
+              {t('about.history.p1')}
             </p>
             <p>
-              We realized that to combat networked corruption, we needed a
-              networked solution. We built parallel infrastructure to solicit
-              secure tips and rapidly analyze large datasets ranging from
-              property registries to public procurement databases.
+              {t('about.history.p2')}
             </p>
           </div>
 
           <div className="card text-card">
-            <h2>Independence & Funding</h2>
+            <h2>{t('about.funding.title')}</h2>
             <p>
-              Our complete editorial independence is strictly maintained through
-              our funding model. We do not accept money from:
+              {t('about.funding.p1')}
             </p>
             <ul className="funding-list">
-              <li>Bulgarian political parties or affiliated foundations</li>
-              <li>State subsidies or government grants</li>
-              <li>Corporations actively bidding on state contracts</li>
+              <li>{t('about.funding.l1')}</li>
+              <li>{t('about.funding.l2')}</li>
+              <li>{t('about.funding.l3')}</li>
             </ul>
             <p className="mt-1">
-              We rely entirely on micro-donations from the public and
-              unrestricted grants from international press freedom organizations
-              (such as the IJF and open-source intelligence coalitions). This
-              allows us to investigate any entity without conflict of interest.
+              {t('about.funding.p2')}
             </p>
           </div>
         </div>
 
         <div className="methodology-section mt-4 mb-4 text-center">
-          <h2>Methodology</h2>
+          <h2>{t('about.methodology.title')}</h2>
           <div className="methodology-grid pt-2">
             <div className="method-box">
               <span className="step-num">01.</span>
-              <h4>Data Aggregation</h4>
+              <h4>{t('about.methodology.step1.title')}</h4>
               <p>
-                We scrape, index, and analyze publicly available state
-                contracts, property registers, and corporate filings.
+                {t('about.methodology.step1.desc')}
               </p>
             </div>
             <div className="method-box">
               <span className="step-num">02.</span>
-              <h4>Secure Crowdsourcing</h4>
+              <h4>{t('about.methodology.step2.title')}</h4>
               <p>
-                Utilizing end-to-end encrypted drops to receive anomalous tips
-                from within state apparatuses.
+                {t('about.methodology.step2.desc')}
               </p>
             </div>
             <div className="method-box">
               <span className="step-num">03.</span>
-              <h4>Cross-Referencing</h4>
+              <h4>{t('about.methodology.step3.title')}</h4>
               <p>
-                Deploying network analysis to find undisclosed connections
-                between politicians and winning bidders.
+                {t('about.methodology.step3.desc')}
               </p>
             </div>
             <div className="method-box">
               <span className="step-num">04.</span>
-              <h4>Publication</h4>
+              <h4>{t('about.methodology.step4.title')}</h4>
               <p>
-                Releasing immutable reports to the public, local, and
-                international press.
+                {t('about.methodology.step4.desc')}
               </p>
             </div>
           </div>

@@ -1,94 +1,111 @@
 import { motion } from 'framer-motion';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import { faLock, faUserSecret } from '@fortawesome/free-solid-svg-icons';
+import { useLanguage } from '../context/LanguageContext';
+import { useForm, ValidationError } from '@formspree/react';
 import './Report.css';
 
 const Report = () => {
+  const { t } = useLanguage();
+  const [state, handleSubmit] = useForm("xojyqjwz");
+
   return (
     <div className="report page-container">
       <div className="container">
         <div className="page-header text-center">
-          <h1><FontAwesomeIcon icon={faLock} className="text-highlight"/> Secure <span className="text-highlight">Report</span></h1>
-          <p className="subtitle">Submit evidence of corruption safely and anonymously.</p>
+          <h1><FontAwesomeIcon icon={faLock} className="text-highlight"/> {t('report.header.title')} <span className="text-highlight">{t('report.header.title_highlight')}</span></h1>
+          <p className="subtitle">{t('report.header.subtitle')}</p>
         </div>
 
         <div className="report-grid">
           <div className="report-info">
             <motion.div className="card tech-card" whileHover={{ scale: 1.02 }}>
-              <h3><FontAwesomeIcon icon={faUserSecret} /> Operational Security Guide</h3>
-              <p>We take your safety seriously. Follow these instructions carefully to submit evidence without compromising your identity:</p>
+              <h3><FontAwesomeIcon icon={faUserSecret} /> {t('report.security_guide.title')}</h3>
+              <p>{t('report.security_guide.desc')}</p>
               
               <div className="step-block mt-2">
                 <div className="step-number">1</div>
                 <div>
-                  <h4>Install the Tor Browser</h4>
-                  <p>Never use your everyday browser or a work internet connection. Download the <strong>Tor Browser</strong>. This routes your traffic through multiple encrypted nodes, masking your IP address entirely.</p>
+                  <h4>{t('report.security_guide.step1.title')}</h4>
+                  <p>{t('report.security_guide.step1.desc')}</p>
                 </div>
               </div>
 
               <div className="step-block">
                 <div className="step-number">2</div>
                 <div>
-                  <h4>Create an Anonymous Email</h4>
-                  <p>Using the Tor Browser, navigate to <strong>proton.me</strong> and create a free, burner email account. Do not use your real name, birth date, or a familiar username. Do not link it to a recovery phone number or alternate email.</p>
+                  <h4>{t('report.security_guide.step2.title')}</h4>
+                  <p>{t('report.security_guide.step2.desc')}</p>
                 </div>
               </div>
 
               <div className="step-block">
                 <div className="step-number">3</div>
                 <div>
-                  <h4>Strip Metadata from Files</h4>
-                  <p>Before uploading documents or images, you must remove EXIF metadata that records the device used, GPS location, and author. Use tools like <em>ExifCleaner</em>.</p>
+                  <h4>{t('report.security_guide.step3.title')}</h4>
+                  <p>{t('report.security_guide.step3.desc')}</p>
                 </div>
               </div>
 
               <div className="step-block">
                 <div className="step-number">4</div>
                 <div>
-                  <h4>Submit the Report</h4>
-                  <p>Ensure you are continuing to use the Tor Browser. Fill out the form provided here, using your anonymous ProtonMail address if you wish to allow two-way communication.</p>
+                  <h4>{t('report.security_guide.step4.title')}</h4>
+                  <p>{t('report.security_guide.step4.desc')}</p>
                 </div>
               </div>
             </motion.div>
           </div>
 
           <div className="report-form-wrapper card">
-            <h2>Secure Submission Portal</h2>
-            <form className="report-form" onSubmit={(e) => e.preventDefault()}>
-              <div className="form-group">
-                <label className="form-label">Anonymous Email (Optional for replies)</label>
-                <input type="text" className="form-control" placeholder="e.g. secure_alias@proton.me" />
+            <h2>{t('report.form.title')}</h2>
+            {state.succeeded ? (
+              <div className="success-message text-center" style={{ padding: '3rem' }}>
+                <FontAwesomeIcon icon={faLock} className="text-highlight" style={{ fontSize: '3rem', marginBottom: '1.5rem' }} />
+                <p className="text-highlight" style={{ fontSize: '1.2rem' }}>{t('footer.rights').includes('права') ? 'Вашият доклад е предаден защитено!' : 'Your report has been transmitted securely!'}</p>
+                <p>{t('footer.rights').includes('права') ? 'Екипът ни ще прегледа предоставената информация.' : 'Our team will review the information provided.'}</p>
               </div>
+            ) : (
+              <form className="report-form" onSubmit={handleSubmit}>
+                <div className="form-group">
+                  <label className="form-label">{t('report.form.email')}</label>
+                  <input type="text" name="email" className="form-control" placeholder={t('report.form.email_placeholder')} />
+                  <ValidationError prefix="Email" field="email" errors={state.errors} />
+                </div>
 
-              <div className="form-group">
-                <label className="form-label">Title / Subject</label>
-                <input type="text" className="form-control" placeholder="Brief description of the leak" />
-              </div>
-              
-              <div className="form-group">
-                <label className="form-label">Sector</label>
-                <select className="form-control">
-                  <option>Public Procurement</option>
-                  <option>Judiciary</option>
-                  <option>Energy Sector</option>
-                  <option>Healthcare</option>
-                  <option>Other</option>
-                </select>
-              </div>
+                <div className="form-group">
+                  <label className="form-label">{t('report.form.subject')}</label>
+                  <input type="text" name="subject" className="form-control" placeholder={t('report.form.subject_placeholder')} required />
+                </div>
+                
+                <div className="form-group">
+                  <label className="form-label">{t('report.form.sector')}</label>
+                  <select name="sector" className="form-control">
+                    <option value="procurement">{t('report.form.sectors.procurement')}</option>
+                    <option value="judiciary">{t('report.form.sectors.judiciary')}</option>
+                    <option value="energy">{t('report.form.sectors.energy')}</option>
+                    <option value="healthcare">{t('report.form.sectors.healthcare')}</option>
+                    <option value="other">{t('report.form.sectors.other')}</option>
+                  </select>
+                </div>
 
-              <div className="form-group">
-                <label className="form-label">Message / Details</label>
-                <textarea className="form-control" rows="8" placeholder="Write details here..."></textarea>
-              </div>
+                <div className="form-group">
+                  <label className="form-label">{t('report.form.message')}</label>
+                  <textarea name="message" className="form-control" rows="8" placeholder={t('report.form.message_placeholder')} required></textarea>
+                  <ValidationError prefix="Message" field="message" errors={state.errors} />
+                </div>
 
-              <div className="form-group">
-                <label className="form-label">Evidence Upload</label>
-                <input type="file" className="form-control" style={{ paddingTop: '0.8rem' }} multiple />
-                <small style={{ color: 'var(--text-muted)' }}>* Ensure metadata is stripped before uploading files.</small>
-              </div>
+                <div className="form-group">
+                  <label className="form-label">{t('report.form.upload')}</label>
+                  <input type="file" className="form-control" style={{ paddingTop: '0.8rem' }} multiple />
+                  <small style={{ color: 'var(--text-muted)' }}>{t('report.form.metadata_note')}</small>
+                </div>
 
-              <button type="submit" className="btn btn-primary upload-btn"><FontAwesomeIcon icon={faLock} /> Transmit Securely</button>
-            </form>
+                <button type="submit" className="btn btn-primary upload-btn" disabled={state.submitting}>
+                  <FontAwesomeIcon icon={faLock} /> {state.submitting ? '...' : t('report.form.submit')}
+                </button>
+              </form>
+            )}
           </div>
         </div>
       </div>

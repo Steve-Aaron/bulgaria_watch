@@ -1,35 +1,39 @@
+import { useLanguage } from '../context/LanguageContext';
+
 const Privacy = () => {
+  const { t } = useLanguage();
+
   return (
     <div className="page-container">
       <div className="container" style={{ maxWidth: '800px' }}>
         <div className="page-header text-center">
-          <h1>Privacy & <span className="text-highlight">Cookies</span></h1>
-          <p className="subtitle">We value transparency and privacy above all else.</p>
+          <h1>{t('privacy.header.title')} <span className="text-highlight">{t('privacy.header.title_highlight')}</span></h1>
+          <p className="subtitle">{t('privacy.header.subtitle')}</p>
         </div>
 
         <div className="card" style={{ padding: '3rem' }}>
-          <h2>1. Data Collection</h2>
+          <h2>{t('privacy.section1.title')}</h2>
           <p>
-            When you visit Bulgaria Watch, we aim to collect as little information as possible. We do not use third-party tracking scripts like Google Analytics or Meta Pixels. We do maintain server logs for security purposes, which may temporarily record IP addresses, but these are routinely flushed and not used for identification.
+            {t('privacy.section1.desc')}
           </p>
 
-          <h2>2. Communications</h2>
+          <h2>{t('privacy.section2.title')}</h2>
           <p>
-            If you contact us via our general inquiry form, we store your email only to reply. If you use the Secure Report portal, we strongly advise against including any PII (Personally Identifiable Information). Our Secure Report portal operates on a zero-knowledge methodology from our end. We only see what you explicitly send us.
+            {t('privacy.section2.desc')}
           </p>
 
-          <h2>3. Cookies</h2>
+          <h2>{t('privacy.section3.title')}</h2>
           <p>
-            We use essential cookies purely to maintain site functionality (e.g., routing states). We do not use targeting or advertising cookies.
+            {t('privacy.section3.desc')}
           </p>
 
-          <h2>4. Information Sharing</h2>
+          <h2>{t('privacy.section4.title')}</h2>
           <p>
-            We will never sell or share your personal data with third parties. Any journalistic material published based on leaks is thoroughly anonymized to protect sources.
+            {t('privacy.section4.desc')}
           </p>
 
           <p style={{ marginTop: '3rem', color: 'var(--text-muted)', fontSize: '0.9rem' }}>
-            Last Updated: April 2026
+            {t('privacy.updated')}
           </p>
         </div>
       </div>

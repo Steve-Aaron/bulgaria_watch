@@ -1,39 +1,45 @@
 import { motion } from 'framer-motion';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
-import { faEnvelope, faKey } from '@fortawesome/free-solid-svg-icons';
+import { faEnvelope } from '@fortawesome/free-solid-svg-icons';
+import { useLanguage } from '../context/LanguageContext';
 import './Team.css';
 
-const teamMembers = [
-  {
-    id: 1,
-    name: "Elena M.",
-    role: "Lead Investigator",
-    expertise: "Public Procurement & Offshore Structures",
-    bio: "Elena leads our investigation unit. With over 15 years as an investigative journalist focusing on Eastern European corruption networks, she specializes in tracing public funds routed through complex offshore shell companies back to holding entities linked to political figures."
-  },
-  {
-    id: 2,
-    name: "Dimitar K.",
-    role: "Data Analyst & OSINT Specialist",
-    expertise: "Network Analysis & Open Source Intelligence",
-    bio: "Dimitar heads the data desk. Using advanced scraping, network analysis, and machine learning models, he maps out the undisclosed relationships between state actors and corporate entities. His background in open-source intelligence allows him to connect dots that traditional reporting often misses."
-  },
-  {
-    id: 3,
-    name: "Ivan P.",
-    role: "Legal Counsel & Whistleblower Advocate",
-    expertise: "Judicial Monitoring & Whistleblower Protection",
-    bio: "Ivan is a human rights lawyer specializing in media freedom and whistleblower protection. He monitors judicial appointments for signs of political capture and ensures that our sources are legally protected. He provides the legal framework to ensure our reporting meets the highest standards and defends against SLAPP suits."
-  }
-];
-
 const Team = () => {
+  const { t } = useLanguage();
+
+  const teamMembers = [
+    {
+      id: 1,
+      name: "Elena M.",
+      role: t('team.members.elena.role'),
+      expertise: t('team.members.elena.expertise'),
+      bio: t('team.members.elena.bio'),
+      key: 'elena'
+    },
+    {
+      id: 2,
+      name: "Dimitar K.",
+      role: t('team.members.dimitar.role'),
+      expertise: t('team.members.dimitar.expertise'),
+      bio: t('team.members.dimitar.bio'),
+      key: 'dimitar'
+    },
+    {
+      id: 3,
+      name: "Ivan P.",
+      role: t('team.members.ivan.role'),
+      expertise: t('team.members.ivan.expertise'),
+      bio: t('team.members.ivan.bio'),
+      key: 'ivan'
+    }
+  ];
+
   return (
     <div className="team page-container">
       <div className="container">
         <div className="page-header text-center">
-          <h1>The <span className="text-highlight">Team</span></h1>
-          <p className="subtitle">Experts in data, law, and journalism working to map the networks of corruption.</p>
+          <h1>{t('nav.logo_text')} <span className="text-highlight">{t('team.header.title')}</span></h1>
+          <p className="subtitle">{t('team.header.subtitle')}</p>
         </div>
 
         <div className="team-container-exp">
@@ -56,14 +62,14 @@ const Team = () => {
 
               <div className="team-card-body">
                 <div className="expertise-badge">
-                  <strong>Focus:</strong> {member.expertise}
+                  <strong>{t('team.focus')}</strong> {member.expertise}
                 </div>
                 <p className="bio-text">{member.bio}</p>
               </div>
 
               <div className="team-card-footer">
                 <div className="member-contact-row">
-                  <button className="btn btn-outline btn-sm"><FontAwesomeIcon icon={faEnvelope} /> Contact via Signal</button>
+                  <button className="btn btn-outline btn-sm"><FontAwesomeIcon icon={faEnvelope} /> {t('team.contact')}</button>
                 </div>
               </div>
             </motion.div>

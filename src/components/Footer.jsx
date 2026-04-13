@@ -1,4 +1,3 @@
-import { Link } from 'react-router-dom';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import { faFacebook, faInstagram, faTiktok } from '@fortawesome/free-brands-svg-icons';
 import { faEye } from '@fortawesome/free-solid-svg-icons';
@@ -13,9 +12,9 @@ const Footer = () => {
       <div className="container">
         <div className="footer-grid">
           <div className="footer-col brand-col">
-            <Link to="/" className="footer-logo">
+            <a href="/" className="footer-logo">
               <FontAwesomeIcon icon={faEye} /> {t('nav.logo_text')} <span className="text-highlight">{t('nav.logo_highlight')}</span>
-            </Link>
+            </a>
             <p className="footer-desc">
               {t('footer.desc')}
             </p>
@@ -29,18 +28,18 @@ const Footer = () => {
           <div className="footer-col">
             <h4 className="footer-title">{t('footer.platform')}</h4>
             <ul className="footer-links">
-              <li><Link to="/">{t('footer.home')}</Link></li>
-              <li><Link to="/about">{t('footer.about')}</Link></li>
-              <li><Link to="/team">{t('footer.team')}</Link></li>
+              <li><a href="/">{t('footer.home')}</a></li>
+              <li><a href="/about/">{t('footer.about')}</a></li>
+              <li><a href="/team/">{t('footer.team')}</a></li>
             </ul>
           </div>
 
           <div className="footer-col">
             <h4 className="footer-title">{t('footer.action')}</h4>
             <ul className="footer-links">
-              <li><Link to="/report" className="text-highlight">{t('footer.report')}</Link></li>
-              <li><Link to="/contact">{t('footer.contact')}</Link></li>
-              <li><Link to="/privacy">{t('footer.privacy')}</Link></li>
+              <li><a href="/report/" className="text-highlight">{t('footer.report')}</a></li>
+              <li><a href="/contact/">{t('footer.contact')}</a></li>
+              <li><a href="/privacy/">{t('footer.privacy')}</a></li>
             </ul>
           </div>
         </div>

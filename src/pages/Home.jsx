@@ -1,5 +1,4 @@
 import { useState } from 'react';
-import { Link } from 'react-router-dom';
 import { motion, AnimatePresence } from 'framer-motion';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import { 
@@ -162,8 +161,8 @@ const Home = () => {
               {t('home.hero.subtitle')}
             </p>
             <div className="hero-actions">
-              <Link to="/report" className="btn btn-primary">{t('home.hero.report_btn')} <FontAwesomeIcon icon={faArrowRight} /></Link>
-              <Link to="/about" className="btn btn-outline">{t('home.hero.method_btn')}</Link>
+              <a href="/report/" className="btn btn-primary">{t('home.hero.report_btn')} <FontAwesomeIcon icon={faArrowRight} /></a>
+              <a href="/about/" className="btn btn-outline">{t('home.hero.method_btn')}</a>
             </div>
           </motion.div>
           <motion.div 
@@ -238,7 +237,7 @@ const Home = () => {
           <p className="mt-2 text-lg">
             {t('home.method_teaser.desc')}
           </p>
-          <Link to="/about" className="btn btn-outline mt-2">{t('home.method_teaser.btn')}</Link>
+          <a href="/about/" className="btn btn-outline mt-2">{t('home.method_teaser.btn')}</a>
         </div>
       </section>
 
@@ -277,7 +276,7 @@ const Home = () => {
         <div className="container text-center">
           <h2>{t('home.cta.title')} <span className="text-highlight">{t('home.cta.title_highlight')}</span></h2>
           <p>{t('home.cta.desc')}</p>
-          <Link to="/report" className="btn btn-primary btn-lg mt-2">{t('home.cta.btn')}</Link>
+          <a href="/report/" className="btn btn-primary btn-lg mt-2">{t('home.cta.btn')}</a>
         </div>
       </section>
       

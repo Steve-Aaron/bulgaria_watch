@@ -4,7 +4,14 @@ import { dictionaries } from './dictionaries';
 const LanguageContext = createContext();
 
 export const LanguageProvider = ({ children }) => {
-  const [language, setLanguage] = useState('bg');
+  const [language, setLanguage] = useState(() => {
+    // Check localStorage for saved language, default to 'bg'
+    return localStorage.getItem('bulgaria_watch_lang') || 'bg';
+  });
+
+  useEffect(() => {
+    localStorage.setItem('bulgaria_watch_lang', language);
+  }, [language]);
 
   // Helper function to resolve nested keys
   const t = (key) => {

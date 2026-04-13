@@ -1,5 +1,4 @@
 import { useState } from 'react';
-import { Link, useLocation } from 'react-router-dom';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import { faBars, faTimes, faEye, faGlobe } from '@fortawesome/free-solid-svg-icons';
 import { useLanguage } from '../context/LanguageContext';
@@ -7,13 +6,17 @@ import './Navbar.css';
 
 const Navbar = () => {
   const [isOpen, setIsOpen] = useState(false);
-  const location = useLocation();
   const { language, toggleLanguage, t } = useLanguage();
 
   const toggleMenu = () => setIsOpen(!isOpen);
   const closeMenu = () => setIsOpen(false);
 
-  const isActive = (path) => location.pathname === path ? 'active' : '';
+  const isActive = (path) => {
+    const currentPath = window.location.pathname;
+    // Handle both /about and /about/ formats
+    if (path === '/') return currentPath === '/' || currentPath === '/index.html' ? 'active' : '';
+    return currentPath.includes(path) ? 'active' : '';
+  };
 
   return (
     <nav className="navbar">
@@ -24,11 +27,11 @@ const Navbar = () => {
             <span className="lang-code">{language === 'bg' ? 'EN' : 'BG'}</span>
           </button>
           
-          <Link to="/" className="nav-logo" onClick={closeMenu}>
+          <a href="/" className="nav-logo" onClick={closeMenu}>
             <FontAwesomeIcon icon={faEye} className="logo-icon" />
             <span className="logo-text">{t('nav.logo_text')} <span className="text-highlight">{t('nav.logo_highlight')}</span></span>
             <span className="live-indicator-wrapper"><span className="live-indicator"></span></span>
-          </Link>
+          </a>
         </div>
 
         <div className="menu-icon" onClick={toggleMenu}>
@@ -37,24 +40,24 @@ const Navbar = () => {
 
         <ul className={`nav-menu ${isOpen ? 'active' : ''}`}>
           <li className="nav-item">
-            <Link to="/about" className={`nav-links ${isActive('/about')}`} onClick={closeMenu}>
+            <a href="/about/" className={`nav-links ${isActive('/about')}`} onClick={closeMenu}>
               {t('nav.about')}
-            </Link>
+            </a>
           </li>
           <li className="nav-item">
-            <Link to="/team" className={`nav-links ${isActive('/team')}`} onClick={closeMenu}>
+            <a href="/team/" className={`nav-links ${isActive('/team')}`} onClick={closeMenu}>
               {t('nav.team')}
-            </Link>
+            </a>
           </li>
           <li className="nav-item">
-            <Link to="/contact" className={`nav-links ${isActive('/contact')}`} onClick={closeMenu}>
+            <a href="/contact/" className={`nav-links ${isActive('/contact')}`} onClick={closeMenu}>
               {t('nav.contact')}
-            </Link>
+            </a>
           </li>
           <li className="nav-item nav-btn-item">
-            <Link to="/report" className="btn btn-primary" onClick={closeMenu}>
+            <a href="/report/" className="btn btn-primary" onClick={closeMenu}>
               {t('nav.report')}
-            </Link>
+            </a>
           </li>
         </ul>
       </div>
